@@ -4,21 +4,21 @@ This data set consists of a random set of 1000 records of distinct taxon combina
 These data are meant to serve as a test set against which to compare results of taxon name resolution workflows for verbatim vertebrate names expressed in Darwin Core fields [ref].
 
 ## Contents
-The data set includes an id (an integer between 1 and 1000 inclusive) to identify distinct source records. The data sets consists of the following Darwin Core Taxon fields [ref] that were used as input:
+The data set includes an _id_ field (an integer between 1 and 1000 inclusive) to identify distinct source records. The data sets consists of the following Darwin Core Taxon fields [ref] that were used as input:
 
-genus, subgenus, specificEpithet, infraspecificEpithet, scientificNameAuthorship, scientificName
+_genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, _scientificNameAuthorship_, _scientificName_
 
-For all records in this data set, one can introduce kingdom='Animalia' and phylum='Chordata' if these fields are required or beneficial for the process that is being tested.
+For all records in this data set, one can introduce _kingdom_='Animalia' and _phylum_='Chordata' if these fields are required or beneficial for the process that is being tested.
 
 The data set also include fields that were meant to be the testable outputs of the methods described below. These include:
 
-validCanonical - the canonical form (monomial, binomial, or trinomial, no authorship) of the scientific name based on the verbatim Darwin Core taxonomy fields and the external sources given in the validSource and sourceURL fields as of the date given in sourceDate.
+_validCanonical_ - the canonical form (monomial, binomial, or trinomial, no authorship) of the scientific name based on the verbatim Darwin Core taxonomy fields and the external sources given in the _validSource_ and _sourceURL_ fields as of the date given in the _sourceDate_ field.
 
-validSource - the name(s) of the source(s) used to determine the name in the validCanonical field. Multiple sources are separated by " | ".
+_validSource_ - the name(s) of the source(s) used to determine the name in the _validCanonical_ field. Multiple sources are separated by " | ".
 
-sourceURL - the URL(s) of the source(s) used to determine the name in the validCanonical field. Multiple URLs are separated by " | ".
+_sourceURL_ - the URL(s) of the source(s) used to determine the name in the _validCanonical_ field. Multiple URLs are separated by " | ".
 
-sourceDate - the date on which the source(s) in validSource and sourceURL were consulted to determine the scientific name given in validCanonical.
+_sourceDate_ - the date on which the source(s) in _validSource_ and _sourceURL_ were consulted to determine the scientific name given in the _validCanonical_ field.
 
 ## Methods
 
