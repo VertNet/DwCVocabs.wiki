@@ -21,11 +21,24 @@ _sourceURL_ - the URL(s) of the source(s) used to determine the name in the _val
 _sourceDate_ - the date on which the source(s) in _validSource_ and _sourceURL_ were consulted to determine the scientific name given in the _validCanonical_ field.
 
 ## Methods
+The input for this data set was derived from the complete set of 17,412,547 published occurrence records integrated in the VertNet network as of 18 April 2015 as well as from primary unpublished sources as explained below. This snapshot of VertNet [ref] was uploaded into a Google BigQuery table (vertnet_latest) for easy filtering and extraction of subsets.
 
+VertNet is comprised of data aggregated from self-published sources as well as sources published with the help of and hosted by VertNet. Vertebrate data published via the VertNet IPT [ref] have been passed through customized "migrators" based on the VertNet toolkit [ref], while self-hosted sources have not. These migrators provide standardized scientific names and classifications in the Darwin Core taxon fields and preserve the verbatim classification from the source in the Darwin Core higherClassification field. Thus, any study of the raw, unadulterated, verbatim taxonomic content of VertNet must use the pre-migration data for those data sets that are hosted by VertNet. 
+
+### Self-hosted data sets
+
+### VertNet hosted data sets 
 
 ## References
 
-Darwin Core
-Darwin Core Taxon fields
-VertNet
-VertNet snapshot 2015-04-18
+Darwin Core. http://rs.tdwg.org/dwc/
+
+Darwin Core Taxon fields. http://rs.tdwg.org/dwc/terms/#taxonindex
+
+VertNet. http://vertnet.org
+
+VertNet IPT. http://ipt.vertnet.org
+
+VertNet snapshot 2015-04-18. KNB citation
+
+VertNet toolkit. https://github.com/VertNet/toolkit
