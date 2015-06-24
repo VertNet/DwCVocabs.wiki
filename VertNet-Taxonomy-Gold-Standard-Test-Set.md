@@ -62,6 +62,8 @@ Finally, the data set includes fields that show detactable characteristics of th
 
 **_sn-inf_** - there is an infraspecific _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes an error.
 
+**_sn-inf-missing_** - the _infraspecificEpithet_ field is not empty and the record has a _scientificName_ that does not include an infraspecific epithet. If TRUE, this constitutes an error.
+
 **_sn-ws_** - there is extra whitespace (space, tab, non-printing character) in the _scientificnameplus_. If TRUE, this constitutes an error.
  
 **_sn-cap_** -  there is incorrect capitalization in the _scientificnameplus_. If TRUE, this constitutes an error.
