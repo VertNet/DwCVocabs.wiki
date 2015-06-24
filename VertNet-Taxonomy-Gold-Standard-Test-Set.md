@@ -20,7 +20,7 @@ The data set also includes fields that were meant to be the testable outputs of 
 
 **_sourceDate_** - the date on which the source(s) in _validSource_ and _sourceURL_ were consulted to determine the scientific name given in the _validCanonical_ field.
 
-Finally, the data set includes fields that show detactable characteristics of the taxon data in the record. All fields for which the name begins with 'con-' refer to characteristics of a name constructed from a concatenation of the atomized scientific name fields (_genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, _scientificNameAuthorship_), called the "constructed scientific name". All fields for which the name begins with 'sn-' refer to a special combination of the _scientificName_ field with the _infraspecificEpithet_, called the "scientific name plus" (see Methods for a description of this combination). 
+Finally, the data set includes fields that show detactable characteristics of the taxon data in the record. All fields for which the name begins with 'con-' refer to characteristics of a name constructed from a concatenation of the atomized scientific name fields (_genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, _scientificNameAuthorship_), called the "**_constructedscientificname_**". All fields for which the name begins with 'sn-' refer to a special combination of the _scientificName_ field with the _infraspecificEpithet_, called the "**_scientificnameplus_**" (see Methods for a description of this combination). 
 
 **_con-ms_** - there is some misspelling in the _constructedscientificname_. If TRUE, this constitutes an error.
  
@@ -36,7 +36,7 @@ Finally, the data set includes fields that show detactable characteristics of th
 
 **_con-rnk_** - there is name from an incorrect taxon rank in the _constructedscientificname_. Because the _constructedscientificname_ is composed of the _genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, and _scientificNameAuthorship_, is not appropriate to have names for other ranks (such as family) in the _constructedscientificname_, even if it is appropriate to have names of other ranks in the _scientificName_ according to the Darwin Core definition [ref] of that term. If con-rnk is TRUE, this constitutes an error.
 
-**_con-auth_** - there is a _scientificNameAuthorship_ string in the _constructedscientificname_. Note: this might occur even if the _scientificNameAuthorship_ field is empty, if one of the other fields contains the author string. If TRUE, this does not necessarily constitute and error.
+**_con-auth_** - there is a _scientificNameAuthorship_ string in the _constructedscientificname_. Note: this might occur even if the _scientificNameAuthorship_ field is empty, if one of the other fields constituting the _constructedscientificname_ contains an author string. If TRUE, this does not necessarily constitute and error.
 
 **_con-authcap_** - there is incorrect capitalization in the _scientificNameAuthorship_ string in the _constructedscientificname_. If TRUE, this constitutes an error.
 
@@ -52,12 +52,41 @@ Finally, the data set includes fields that show detactable characteristics of th
 
 **_con-enc_** - there is an character encoding issue in the _constructedscientificname_. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
 
-**_con-valid_** - a statment about the validity of the _constructedscientificname_. One of “valid”, “invalid” or “not applicable”, where not applicable applies if _constructedscientificname_ is empty or consists of only a _scientificNameAuthorship_.
+**_con-valid_** - a statement about the validity of the _constructedscientificname_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _constructedscientificname_ is empty or consists of only a _scientificNameAuthorship_.
 
 **_con-rank_** - the most specific taxon rank in the _constructedscientificname_.
+<hr>
+**_sn-ms_** - there is some misspelling in the _scientificnameplus_. If TRUE, this constitutes an error.
+ 
+**_sn-sp_** - there is a species _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes an error.
 
-**__** - 
+**_sn-inf_** - there is an infraspecific _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes an error.
 
+**_sn-ws_** - there is extra whitespace (space, tab, non-printing character) in the _scientificnameplus_. If TRUE, this constitutes an error.
+ 
+**_sn-cap_** -  there is incorrect capitalization in the _scientificnameplus_. If TRUE, this constitutes an error.
+
+**_sn-sg_** - there is a subgenus in the _scientificnameplus_. If TRUE, this does not necessarily constitute and error.
+
+**_sn-auth_** - there is a _scientificNameAuthorship_ string in the _scientificnameplus_. If TRUE, this does not necessarily constitute and error.
+
+**_sn-authcap_** - there is incorrect capitalization in the _scientificNameAuthorship_ part of the _scientificnameplus_. If TRUE, this constitutes an error.
+
+**_sn-hyb_** - there is a hybrid formula in the _scientificnameplus_. If TRUE, this constitutes an error.
+
+**_sn-cf_** - there is a 'cf' _identificationQualifier_ [ref] in the _scientificnameplus_.
+
+**_sn-qu_** - there is a question mark _identificationQualifier_ [ref] in the _scientificnameplus_.
+
+**_sn-ab_** - there is an inappropriate abbreviation of a taxon name in the _scientificnameplus_. Note: Abbreviations in _scientificNameAuthorship_ may be appropriate.
+
+**_sn-ex_** - there is something extra in the _scientificnameplus_(distinct from the other errors captured in other sn- fields).
+
+**_sn-enc_** - there is an character encoding issue in the _scientificnameplus_. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
+
+**_sn-valid_** - a statement about the validity of the _scientificnameplus_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _scientificnameplus_ is empty or consists of only a _scientificNameAuthorship_.
+
+**_sn-rank_** - the most specific taxon rank in the _scientificName_ (not _scientificnameplus_).
 
 ## Methods
 The input for this data set was derived from the complete set of 17,412,547 published occurrence records integrated in the VertNet network as of 18 April 2015 as well as from primary unpublished sources as explained below. This snapshot of VertNet [ref] was uploaded into a Google BigQuery table (vertnet_latest) for easy filtering and extraction of subsets.
