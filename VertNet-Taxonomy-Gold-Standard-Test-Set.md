@@ -86,7 +86,9 @@ Finally, the data set includes fields that show detactable characteristics of th
 
 **_sn-valid_** - a statement about the validity of the _scientificnameplus_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _scientificnameplus_ is empty or consists of only a _scientificNameAuthorship_.
 
-**_sn-rank_** - the most specific taxon rank in the _scientificName_ (not _scientificnameplus_).
+**_sn-rank_** - the most specific taxon rank in the _scientificnameplus_.
+
+**_dwcsn-rank_** - the most specific taxon rank in the _scientificName_ (not _scientificnameplus_).
 
 ## Methods
 The input for this data set was derived from the complete set of 17,412,547 published occurrence records integrated in the VertNet network as of 18 April 2015 as well as from primary unpublished sources as explained below. This snapshot of VertNet [ref] was uploaded into a Google BigQuery table (vertnet_latest) for easy filtering and extraction of subsets.
