@@ -93,15 +93,87 @@ Finally, the data set includes fields that show detactable characteristics of th
 **_dwcsn-rank_** - the most specific taxon rank in the _scientificName_ (not _scientificnameplus_).
 
 ## Methods
-The input for this data set was derived from the complete set of 17,412,547 published occurrence records integrated in the VertNet network as of 18 April 2015 as well as from primary unpublished sources as explained below. This snapshot of VertNet [ref] was uploaded into a Google BigQuery table (vertnet_latest) for easy filtering and extraction of subsets.
+VertNet is comprised of data aggregated from self-published sources as well as sources published with the help of and hosted by VertNet. Most vertebrate data hosted on the VertNet IPT [ref] have first passed through customized "migrators" based on the VertNet toolkit [ref], while self-hosted sources have not. The migrators provide standardized scientific names and classifications in the Darwin Core taxon fields and preserve the verbatim classification from the source in the Darwin Core higherClassification field. Thus, any study of the raw, unadulterated, verbatim taxonomic content of data sets participating in VertNet must use the pre-migration data for those data sets that are hosted by VertNet, while the rest of the data in VertNet can be used as is.
 
-VertNet is comprised of data aggregated from self-published sources as well as sources published with the help of and hosted by VertNet. Vertebrate data published via the VertNet IPT [ref] have been passed through customized "migrators" based on the VertNet toolkit [ref], while self-hosted sources have not. These migrators provide standardized scientific names and classifications in the Darwin Core taxon fields and preserve the verbatim classification from the source in the Darwin Core higherClassification field. Thus, any study of the raw, unadulterated, verbatim taxonomic content of VertNet must use the pre-migration data for those data sets that are hosted by VertNet. 
+The input for this data set was derived from published occurrence records integrated in the VertNet network as of 18 April 2015 as well as from pre-publication sources as explained above. The methods for these two types of sources are explained below. 
 
-constructedscientificname, scientificnameplus
+### Assemble non-migrated data sets
+The 18 April 2015 snapshot of 17,412,547 VertNet records [ref] was uploaded into a Google BigQuery table (vertnet_latest) for easy filtering and extraction of subsets. Then a summary table of taxa by data set was extracted BigQuery using the following query:
 
-### Self-hosted data sets
+```
+SELECT icode, collectioncode, gbifdatasetid, scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship, migrator, count(*) as reps FROM [dumps.vertnet_latest] group by icode, collectioncode, gbifdatasetid, scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship, migrator
+```
 
-### VertNet hosted data sets 
+This summary was saved in a new table called vn_scinames_by_dataset and contained 892128 distinct combinations. This new table was used to extract a subset of non-migrated taxon combinations using the following query:
+
+```
+SELECT  scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship, sum(reps) as totaloccurrences FROM [dumps.vn_scinames_by_dataset] where migrator is null or migrator='no migrator' group by scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship
+```
+
+This summary was saved in a new table called vn_scinames_from_selfhosted and contained 304127 distinct combinations. The following query was run to extract complementary data for migrated data sets (for reference only - these data were not used to construct this test data set):
+
+```
+SELECT  scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship, sum(reps) as totaloccurrences FROM [dumps.vn_scinames_by_dataset] where migrator like '%-%' group by scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship
+```
+
+This summary was saved in a new table called vn_scinames_from_migrators and contained 158250 distinct combinations after migration (compared to 399173 combinations before migration determined separately).
+
+The vn_scinames_from_selfhosted table was saved to Google Cloud storage as a gzipped CSV file vn_scinames_from_selfhosted.csv, dowloaded, and unzipped. The resulting CSV file was loaded into a table vn_names_from_selfhosted in a Microsoft Access database using the same database schema as in BigQuery. 
+
+The table vn_names_from_selfhosted was duplicated with the same data to a new table vn_names_all. The table vn_names_from_migrators was created without data using the same structure as vn_names_from_selfhosted. 
+
+### Assemble migrated data sets 
+Each customized VertNet migrator contains a table SimpleDwC-verbatim into which the verbatim source data are loaded before further processing. For each migrated data set, the distinct combinations of institutionCode, scientificName, genus, subgenus, specificEpithet, infraspecificEpithet, scientificNameAuthorship, count(*) as reps were extracted from the migrator's table SimpleDwC-verbatim and appended to the table vn_names_from_migrators.
+
+When all migrators had been processed and the data added to the vn_names_from_migrators table, the distinct combinations of scientificName, genus, subgenus, specificEpithet, infraspecificEpithet, scientificNameAuthorship, and reps were extracted and appended to table vn_names_all. 
+
+### Prepare 1000 random records for vetting 
+At this point the table vn_names_all contained the full set of verbatim name combinations of those fields across all of published VertNet as of 18 April 2014. The table vn_names_distinct was created empty with the same structure as table vn_names_all. The field 'id' was added to table vn_names_distinct of type Autonumber with random new long integer values. This enable each new record added to the table to receive a distinct random id.
+
+The table vn_names_distinct was filled by appending from a view defined as 
+
+```
+SELECT scientificName, genus, subgenus, specificEpithet, infraspecificEpithet, scientificNameAuthorship, sum(totaloccurrences) as totaloccurrences FROM vn_names_all group by scientificName, genus, subgenus, specificEpithet, infraspecificEpithet, scientificNameAuthorship
+```
+
+This resulted in a completed table vn_names_distinct with 522163 distinct combinations of taxon records from across all of VertNet as of 18 April 2015. This table constitutes the raw material from which to draw the random subset of 1000 records for this test data set.
+
+The table 1000VNNames was created with the fields described under the Content section above, along with various auxiliary fields to help with the management of processing subsets of the test data. To populate the table 1000VNNames with 1000 names, the id of the 1000th record when sorted in ascending order was found used as a filter to select the first 1000 id-sorted names where the ids were generated randomly. The table 1000VNNames was then populated by appending records from the following query:
+
+```
+SELECT id, scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship from TABLE vn_names_distinct INTO TABLE 1000VNNames where id<= {value of 1000th sorted id}
+```
+
+Fill the field constructedcanonical with the space-separated concatenation of genus, specificepithet, infraspecificepithet
+[genus]+IIf(IsNull([specificepithet]) Or Len([specificepithet])=0,""," "+[specificepithet])+IIf(IsNull([infraspecificEpithet]) Or Len([infraspecificEpithet])=0,""," "+[infraspecificEpithet])
+
+For records where scientificname is not null, infraspecificepithet is not null, and specificepithet is null, fill in constructedcanonical with the space-separated concatenation of scientificname and infraspecificepithet
+
+Set who = 'pz' for the first 500 records when sorted by id ASC and the remaining 500 to 'rg'
+
+set test1 = true for 50 representative records (trying to have records of all basic issues), where 25 of the records have who='pz' and the other 25 have who='rg'
+set test2 = true for 50 random records that do not have test1 = 1 so that 25 of these have who='pz' and the remainder have who='rg'
+
+copy the structure of table 1000VNNames to table 1000VNNamesTest1
+
+Select the 50 records of 1000VNNames where test1 = true into view 1000VNNamesTest1
+Select the 50 records of 1000VNNames where test2 = true into view 1000VNNamesTest2
+
+export 1000VNNamesTest1 to 1000VNNamesTest1[initials].csv as comma-separated, double quoted text in UTF8 and distribute to both research to load into equivalent spreadsheets and reconcile indpependently
+
+review results of 1000VNNamesTest1 together and reach consensus on resolution of records on which there were differing results
+
+import consensus view of 1000VNNamesTest1 into new table having final structure of spreadsheet
+
+export from 1000VNNames where test1 = false and (who='pz' or test2=true) to 500VNNamesPZ.csv as comma-separated, double quoted text in UTF8
+export from 1000VNNames where test1 = false and (who='rg' or test2=true) to 500VNNamesRG.csv as comma-separated, double quoted text in UTF8
+
+Send the appropriate file to each researcher for independent resolution based on previously defined rules
+
+When both sets are done, review the records in common where 
+Create a view 1000VNNamesTestAll with fields id, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship, scientificname, constructedcanonical as a csv in UTF8, comma-delimited, double quotes as 1000VNNamesTestAll.csv as the template for resolution
+
+
 
 ## Contribute
 
