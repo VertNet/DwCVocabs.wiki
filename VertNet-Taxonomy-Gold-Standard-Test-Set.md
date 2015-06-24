@@ -144,11 +144,12 @@ The table 1000VNNames was created with the fields described under the Content se
 SELECT id, scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship from TABLE vn_names_distinct INTO TABLE 1000VNNames where id<= {value of 1000th sorted id}
 ```
 
-Fill the field constructedcanonical with the space-separated concatenation of genus, specificepithet, infraspecificepithet
-[genus]+IIf(IsNull([specificepithet]) Or Len([specificepithet])=0,""," "+[specificepithet])+IIf(IsNull([infraspecificEpithet]) Or Len([infraspecificEpithet])=0,""," "+[infraspecificEpithet])
+During the course of name resolution and vetting, 39 records from among the original 1000 were found to be for non-vertebrates (VertNet does indeed have some non-vertebrate records from some sources for various reasons). These were replaced using the same method to bring the final count of the test data set to 1000 records from vertebrates. 
 
-For records where scientificname is not null, infraspecificepithet is not null, and specificepithet is null, fill in constructedcanonical with the space-separated concatenation of scientificname and infraspecificepithet
+A field called _constructedscientificname_, for internal use to facilitate valid name resolution, was populated with the space-separated concatenation of _genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, and _scientificNameAuthorship_.
 
+A field called _scientificnameplus_ was created to provide a corollary to the _constructedscientificname_ based on the _scientificName_ field. Inspection of the dataset revealed that some verbatim records relied on a combination of scientificName and infraspecificEpithet to produce the full scientific name, apparently taking the _scientificName_ field to be populated with nothing more specific than a binomial. Thus, for records where scientificName and infraspecificEpithet were both populated and the scientificName did not contain an infraspecificEpithet, the field _scientificnameplus_ was constructed from the space-separated concatenation of the two, otherwise it was populated by only the value in the _scientificName_ field. 
+***
 Set who = 'pz' for the first 500 records when sorted by id ASC and the remaining 500 to 'rg'
 
 set test1 = true for 50 representative records (trying to have records of all basic issues), where 25 of the records have who='pz' and the other 25 have who='rg'
