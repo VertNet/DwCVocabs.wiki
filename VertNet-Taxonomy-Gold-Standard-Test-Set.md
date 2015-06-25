@@ -149,8 +149,11 @@ During the course of name resolution and vetting, 39 records from among the orig
 A field called _constructedscientificname_, for internal use to facilitate valid name resolution, was populated with the space-separated concatenation of _genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, and _scientificNameAuthorship_.
 
 A field called _scientificnameplus_ was created to provide a corollary to the _constructedscientificname_ based on the _scientificName_ field. Inspection of the dataset revealed that some verbatim records relied on a combination of scientificName and infraspecificEpithet to produce the full scientific name, apparently taking the _scientificName_ field to be populated with nothing more specific than a binomial. Thus, for records where scientificName and infraspecificEpithet were both populated and the scientificName did not contain an infraspecificEpithet, the field _scientificnameplus_ was constructed from the space-separated concatenation of the two, otherwise it was populated by only the value in the _scientificName_ field. 
+
+A field called _who_ was created to track the researcher to whom primary responsibility for vetting was assigned. The first 500 records of the 1000 in the data set were assigned to one researcher and the remaining 500 were assigned to the other researcher. Neither researcher is an expert in vertebrate taxonomy and nomenclature.
+
+
 ***
-Set who = 'pz' for the first 500 records when sorted by id ASC and the remaining 500 to 'rg'
 
 set test1 = true for 50 representative records (trying to have records of all basic issues), where 25 of the records have who='pz' and the other 25 have who='rg'
 set test2 = true for 50 random records that do not have test1 = 1 so that 25 of these have who='pz' and the remainder have who='rg'
