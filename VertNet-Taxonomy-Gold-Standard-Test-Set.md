@@ -150,33 +150,21 @@ A field called _constructedscientificname_, for internal use to facilitate valid
 
 A field called _scientificnameplus_ was created to provide a corollary to the _constructedscientificname_ based on the _scientificName_ field. Inspection of the dataset revealed that some verbatim records relied on a combination of scientificName and infraspecificEpithet to produce the full scientific name, apparently taking the _scientificName_ field to be populated with nothing more specific than a binomial. Thus, for records where scientificName and infraspecificEpithet were both populated and the scientificName did not contain an infraspecificEpithet, the field _scientificnameplus_ was constructed from the space-separated concatenation of the two, otherwise it was populated by only the value in the _scientificName_ field. 
 
-A field called _who_ was created to track the researcher to whom primary responsibility for vetting was assigned. The first 500 records of the 1000 in the data set were assigned to one researcher and the remaining 500 were assigned to the other researcher. Neither researcher is an expert in vertebrate taxonomy and nomenclature.
+A field called _who_ was created to track the researcher to whom primary responsibility for vetting was assigned. The first 500 records of the 1000 in the data set were assigned to one researcher and the remaining 500 were assigned to the other researcher. Neither researcher was an expert in vertebrate taxonomy and nomenclature.
 
+A first pass of the full data set was made by a third researcher to assign preliminary values to most of the fields fields whose names begin with _con-_ or _sn_ (see Contents section above). All of these values would later be checked and amended if necessary by the data set vetters.
 
-***
+A preliminary methodology for resolving the records and creating outputs was defined. These methods were used on a subset of 50 records that were shared with both vetters to resolve. The results from the two vetters were compared and used to refine the methods and outputs. 
 
-set test1 = true for 50 representative records (trying to have records of all basic issues), where 25 of the records have who='pz' and the other 25 have who='rg'
-set test2 = true for 50 random records that do not have test1 = 1 so that 25 of these have who='pz' and the remainder have who='rg'
+A second subset of 24 records not used in the first subset were shared and resolved by both vetters using the refined methods to determine if results were reasonably in accord. Thereafter distinct subsets of the remaining records were given to the vetters, each set with roughly 20% of records in common between the two. When the two vetters both finished with a subset, they compared the records in common to check for consistency in the use of the methodology. Thus, when all records were resolved, 200 of them were resolved by a detailed consensus of both vetters. 
 
-copy the structure of table 1000VNNames to table 1000VNNamesTest1
+As an additional check of consistency, 100 records from the remaining 400 of each vetter were shared with the other vetter for review. The review covered assessments of validity, errors in the input, and assigned ranks of the output, but did not go into the documented sources to assess the assignment of the final valid taxon name (field _validcanonical_). This pass revealed only two minor inconsistencies among the 200 reviewed records, which were amended. Thus, and additional 200 records were checked by both vetters.
 
-Select the 50 records of 1000VNNames where test1 = true into view 1000VNNamesTest1
-Select the 50 records of 1000VNNames where test2 = true into view 1000VNNamesTest2
+Finally, each vetter reviewed the remainder of his/her own records for errors or inconsistencies. This pass revealed only about ten additional minor inconsistencies, which were amended for the final data set.
 
-export 1000VNNamesTest1 to 1000VNNamesTest1[initials].csv as comma-separated, double quoted text in UTF8 and distribute to both research to load into equivalent spreadsheets and reconcile indpependently
+In all 600 records were resolved entirely by one vetter. These records are designated in the field called _checked_ with the value "self review". Another 200 records were reviewed by the other vetter. These records have the value "independent review" in the field _checked_. Of the remaining 200 records, the results for 132 of them were completely in accord. These records are designated with "independent consensus" in the field _checked_. Another 59 of the remaining records were not originally in accord, but an accord was reached through a consensus of the two vetters. These records have "consensus discussion" in the field _checked_. Finally, after discussion the solutions of both vetters for the remaining 9 records were agreed to be equally reasonable. For these nine records, both solutions were kept in this test data set (resulting in a total of 1009 records for 1000 input records), and the value for teh _checked_ field for these records was set to "primary opinion" or "secondary opinion" based on who the record was originally assigned to. The original assignee's opinion is recorded as the "primary opinion". This designation is not a statement of the relative merits of the opinions.
 
-review results of 1000VNNamesTest1 together and reach consensus on resolution of records on which there were differing results
-
-import consensus view of 1000VNNamesTest1 into new table having final structure of spreadsheet
-
-export from 1000VNNames where test1 = false and (who='pz' or test2=true) to 500VNNamesPZ.csv as comma-separated, double quoted text in UTF8
-export from 1000VNNames where test1 = false and (who='rg' or test2=true) to 500VNNamesRG.csv as comma-separated, double quoted text in UTF8
-
-Send the appropriate file to each researcher for independent resolution based on previously defined rules
-
-When both sets are done, review the records in common where 
-Create a view 1000VNNamesTestAll with fields id, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship, scientificname, constructedcanonical as a csv in UTF8, comma-delimited, double quotes as 1000VNNamesTestAll.csv as the template for resolution
-
+In all shared data sets, care was taken throughout the process to preserve the original UTF8 encoding to avoid introducing spurious errors for non-ascii characters.
 
 
 ## Contribute
