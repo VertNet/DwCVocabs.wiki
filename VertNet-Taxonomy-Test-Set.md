@@ -162,12 +162,19 @@ As an additional check of consistency, 100 records from the remaining 400 of eac
 
 Finally, each vetter reviewed the remainder of his/her own records for errors or inconsistencies. This pass revealed only about ten additional minor inconsistencies, which were amended for the final data set.
 
-In all 600 records were resolved entirely by one vetter. These records are designated in the field called _checked_ with the value "self review". Another 200 records were reviewed by the other vetter. These records have the value "independent review" in the field _checked_. Of the remaining 200 records, the results for 132 of them were completely in accord. These records are designated with "independent consensus" in the field _checked_. Another 59 of the remaining records were not originally in accord, but an accord was reached through a consensus of the two vetters. These records have "consensus discussion" in the field _checked_. Finally, after discussion the solutions of both vetters for the remaining 9 records were agreed to be equally reasonable. For these nine records, both solutions were kept in this test data set (resulting in a total of 1009 records for 1000 input records), and the value for teh _checked_ field for these records was set to "primary opinion" or "secondary opinion" based on who the record was originally assigned to. The original assignee's opinion is recorded as the "primary opinion". This designation is not a statement of the relative merits of the opinions.
+### Bronze Standard Test Data
+In all, 600 records were resolved entirely by one vetter. These records are designated in the field called _checked_ with the value "self review". 
+
+### Silver Standard Test Data
+Another 200 records were reviewed by the other vetter. These records have the value "independent review" in the field _checked_. 
+
+### Gold Standard Test Data
+Of the remaining 200 records, the results for 132 of them were completely in accord. These records are designated with "independent consensus" in the field _checked_. Another 59 of the remaining records were not originally in accord, but an accord was reached through a consensus of the two vetters. These records have "consensus discussion" in the field _checked_. Finally, after discussion the solutions of both vetters for the remaining 9 records were agreed to be equally reasonable. For these nine records, both solutions were kept in this test data set (resulting in a total of 1009 records for 1000 input records), and the value for teh _checked_ field for these records was set to "primary opinion" or "secondary opinion" based on who the record was originally assigned to. The original assignee's opinion is recorded as the "primary opinion". This designation is not a statement of the relative merits of the opinions.
 
 In all shared data sets, care was taken throughout the process to preserve the original UTF8 encoding to avoid introducing spurious errors for non-ascii characters.
 
-
 ## Contribute
+We would like for this test data set to be useful in providing benchmarks for error detection and name resolution services. To do so, it is important that a) it be kept up-to-date with the latest taxonomic revisions, and b) that new versions are identified, dated, and cited with this information intact. If you suspect that there is an error in the data set, or that an update is warranted for any records, there are two ways to share that information. One way is to open a new issue (https://github.com/tucotuco/DwCVocabs/issues), in which please describe as completely as possible the change that you think should be made, with citations if appropriate. The other way, especially if the changes are extensive, is to Fork the repository, make changes in your fork, commit the changes, and send a pull request. We will review pull requests and merge them if acceptable, making a new version with each merge.
 
 ## References
 
