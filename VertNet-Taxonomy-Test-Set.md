@@ -4,13 +4,29 @@ This data set, stored at [https://github.com/tucotuco/DwCVocabs/blob/master/voca
 These data are meant to serve as a test set against which to compare results of taxon name resolution workflows for verbatim vertebrate names expressed in Darwin Core fields [ref].
 
 ## Contents
+
+### Input fields
 The data set includes an **_id_** field (an integer between 1 and 1000 inclusive) to identify distinct source records. The data sets consists of the following Darwin Core Taxon fields [ref] that were used as input:
 
 **_genus_**, **_subgenus_**, **_specificEpithet_**, **_infraspecificEpithet_**, **_scientificNameAuthorship_**, **_scientificName_**
 
 For all records in this data set, one can introduce _kingdom_ = 'Animalia' and _phylum_ = 'Chordata' if these fields are required or beneficial for the process that is being tested.
 
-The data set also includes fields that were meant to be the testable outputs of the methods described below. These include:
+### Convenience fields
+While processing the verbatim inputs it was found to be convenient to create fields to store concatenated subsets of the original fields that might be used by scientific name parsers and resolvers. 
+
+**_scientificnameplus_** - a concatenatation of the _scientificName_ with the _infraspecificEpithet_ for records where the _scientificName_ did not contain the infraspecific epithet information. It is clear that some data publishers interpret the _scientificName_ to contain only the species binomial and leave the _infraspecificEpithet_ separate. The combination into _scientificnameplus_ essentially creates an interim field where this misuse of the standard is accounted for.
+
+**_dwcsn-rank_** - the most specific taxon rank in the _scientificName_ (not _scientificnameplus_).
+
+**_sn-rank_** - the most specific taxon rank in the _scientificnameplus_.
+ 
+**_constructedscientificname_** - a concatenation of the atomized scientific name fields (_genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, _scientificNameAuthorship_).
+
+**_con-rank_** - the most specific taxon rank in the _constructedscientificname_.
+
+### Output fields
+The data set also includes fields that were meant to be the testable outputs of the processes described in the Methods section below. These include:
 
 **_validCanonical_** - the canonical form (monomial, binomial, or trinomial, no authorship) of the scientific name based on the verbatim Darwin Core taxonomy fields and the external sources given in the _validSource_ and _sourceURL_ fields as of the date given in the _sourceDate_ field.
 
@@ -20,7 +36,12 @@ The data set also includes fields that were meant to be the testable outputs of 
 
 **_sourceDate_** - the date on which the source(s) in _validSource_ and _sourceURL_ were consulted to determine the scientific name given in the _validCanonical_ field.
 
-Finally, the data set includes fields that show detactable characteristics of the taxon data in the record. All fields for which the name begins with 'con-' refer to characteristics of a name constructed from a concatenation of the atomized scientific name fields (_genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, _scientificNameAuthorship_), called the "**_constructedscientificname_**". All fields for which the name begins with 'sn-' refer to a special combination of the _scientificName_ field with the _infraspecificEpithet_, called the "**_scientificnameplus_**" (see Methods for a description of this combination). 
+**_comments_** - additional information about the resolution of the record.
+
+**_checked_** - the way in which the record was vetted (see Methods, below).
+
+### Assessment fields
+Finally, the data set includes fields that show detectable characteristics of the taxon data in the record. All fields for which the name begins with 'con-' refer to characteristics of the _constructedscientificname_. All fields for which the name begins with 'sn-' refer to characteristics of the _scientificnameplus_. 
 
 **_con-ms_** - there is some misspelling in the _constructedscientificname_. If TRUE, this constitutes an error.
  
@@ -54,8 +75,6 @@ Finally, the data set includes fields that show detactable characteristics of th
 
 **_con-valid_** - a statement about the validity of the _constructedscientificname_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _constructedscientificname_ is empty or consists of only a _scientificNameAuthorship_.
 
-**_con-rank_** - the most specific taxon rank in the _constructedscientificname_.
-<hr>
 **_sn-ms_** - there is some misspelling in the _scientificnameplus_. If TRUE, this constitutes an error.
  
 **_sn-sp_** - there is a species _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes an error.
@@ -87,10 +106,6 @@ Finally, the data set includes fields that show detactable characteristics of th
 **_sn-enc_** - there is an character encoding issue in the _scientificnameplus_. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
 
 **_sn-valid_** - a statement about the validity of the _scientificnameplus_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _scientificnameplus_ is empty or consists of only a _scientificNameAuthorship_.
-
-**_sn-rank_** - the most specific taxon rank in the _scientificnameplus_.
-
-**_dwcsn-rank_** - the most specific taxon rank in the _scientificName_ (not _scientificnameplus_).
 
 ## Methods
 VertNet is comprised of data aggregated from self-published sources as well as sources published with the help of and hosted by VertNet. Most vertebrate data hosted on the VertNet IPT [ref] have first passed through customized "migrators" based on the VertNet toolkit [ref], while self-hosted sources have not. The migrators provide standardized scientific names and classifications in the Darwin Core taxon fields and preserve the verbatim classification from the source in the Darwin Core higherClassification field. Thus, any study of the raw, unadulterated, verbatim taxonomic content of data sets participating in VertNet must use the pre-migration data for those data sets that are hosted by VertNet, while the rest of the data in VertNet can be used as is.
