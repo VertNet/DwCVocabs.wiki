@@ -53,25 +53,25 @@ Finally, the data set includes fields that show detectable characteristics of th
  
 **_con-cap_** -  there is incorrect capitalization in the _constructedscientificname_. If TRUE, this constitutes an error.
 
-**_con-sg_** - there is a subgenus in the _constructedscientificname_. If TRUE, this does not necessarily constitute and error.
+**_con-sg_** - there is a subgenus in the _constructedscientificname_. If TRUE, this does not necessarily constitute an error. It is an error only if the subgenus is given somewhere other than the subgenus field (usually occurs in genus as an error).
 
 **_con-rnk_** - there is name from an incorrect taxon rank in the _constructedscientificname_. Because the _constructedscientificname_ is composed of the _genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, and _scientificNameAuthorship_, is not appropriate to have names for other ranks (such as family) in the _constructedscientificname_, even if it is appropriate to have names of other ranks in the _scientificName_ according to the Darwin Core definition [ref] of that term. If con-rnk is TRUE, this constitutes an error.
 
-**_con-auth_** - there is a _scientificNameAuthorship_ string in the _constructedscientificname_. Note: this might occur even if the _scientificNameAuthorship_ field is empty, if one of the other fields constituting the _constructedscientificname_ contains an author string. If TRUE, this does not necessarily constitute and error.
+**_con-auth_** - there is a _scientificNameAuthorship_ string in the _constructedscientificname_. Note: this might occur even if the _scientificNameAuthorship_ field is empty, if one of the other fields constituting the _constructedscientificname_ contains an author string. If TRUE, this does not necessarily constitute an error. This is only an error if the name appears in a field other than scientificNameAuthorship.
 
 **_con-authcap_** - there is incorrect capitalization in the _scientificNameAuthorship_ string in the _constructedscientificname_. If TRUE, this constitutes an error.
 
 **_con-hyb_** - there is a hybrid formula in the _constructedscientificname_. If TRUE, this constitutes an error.
 
-**_con-cf_** - there is a 'cf' _identificationQualifier_ [ref] in the _constructedscientificname_.
+**_con-cf_** - there is a 'cf' _identificationQualifier_ [ref] in the _constructedscientificname_. If TRUE, this constitutes an error.
 
-**_con-qu_** - there is a question mark _identificationQualifier_ [ref] in the _constructedscientificname_.
+**_con-qu_** - there is a question mark _identificationQualifier_ [ref] in the _constructedscientificname_. If TRUE, this constitutes an error.
 
-**_con-ab_** - there is an inappropriate abbreviation of a taxon name in the _constructedscientificname_. Note: Abbreviations in _scientificNameAuthorship_ may be appropriate.
+**_con-ab_** - there is an inappropriate abbreviation of a taxon name in the _constructedscientificname_. If TRUE, this constitutes an error. Note: Abbreviations in _scientificNameAuthorship_ may be appropriate.
 
-**_con-ex_** - there is something extra in the _constructedscientificname_ (distinct from the other errors captured in other con- fields).
+**_con-ex_** - there is something extra in the _constructedscientificname_ (distinct from the other errors captured in other con- fields). If TRUE, this constitutes an error.
 
-**_con-enc_** - there is an character encoding issue in the _constructedscientificname_. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
+**_con-enc_** - there is an character encoding issue in the _constructedscientificname_. If TRUE, this constitutes an error. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
 
 **_con-valid_** - a statement about the validity of the _constructedscientificname_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _constructedscientificname_ is empty or consists of only a _scientificNameAuthorship_.
 
@@ -87,23 +87,23 @@ Finally, the data set includes fields that show detectable characteristics of th
  
 **_sn-cap_** -  there is incorrect capitalization in the _scientificnameplus_. If TRUE, this constitutes an error.
 
-**_sn-sg_** - there is a subgenus in the _scientificnameplus_. If TRUE, this does not necessarily constitute and error.
+**_sn-sg_** - there is a subgenus in the _scientificnameplus_. If TRUE, this does not constitute an error.
 
-**_sn-auth_** - there is a _scientificNameAuthorship_ string in the _scientificnameplus_. If TRUE, this does not necessarily constitute and error.
+**_sn-auth_** - there is a _scientificNameAuthorship_ string in the _scientificnameplus_. If TRUE, this does not constitute an error.
 
 **_sn-authcap_** - there is incorrect capitalization in the _scientificNameAuthorship_ part of the _scientificnameplus_. If TRUE, this constitutes an error.
 
 **_sn-hyb_** - there is a hybrid formula in the _scientificnameplus_. If TRUE, this constitutes an error.
 
-**_sn-cf_** - there is a 'cf' _identificationQualifier_ [ref] in the _scientificnameplus_.
+**_sn-cf_** - there is a 'cf' _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes an error.
 
-**_sn-qu_** - there is a question mark _identificationQualifier_ [ref] in the _scientificnameplus_.
+**_sn-qu_** - there is a question mark _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes an error.
 
-**_sn-ab_** - there is an inappropriate abbreviation of a taxon name in the _scientificnameplus_. Note: Abbreviations in _scientificNameAuthorship_ may be appropriate.
+**_sn-ab_** - there is an inappropriate abbreviation of a taxon name in the _scientificnameplus_.  If TRUE, this constitutes an error. Note: Abbreviations in _scientificNameAuthorship_ may be appropriate.
 
-**_sn-ex_** - there is something extra in the _scientificnameplus_(distinct from the other errors captured in other sn- fields).
+**_sn-ex_** - there is something extra in the _scientificnameplus_(distinct from the other errors captured in other sn- fields). If TRUE, this constitutes an error.
 
-**_sn-enc_** - there is an character encoding issue in the _scientificnameplus_. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
+**_sn-enc_** - there is an character encoding issue in the _scientificnameplus_.  If TRUE, this constitutes an error. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
 
 **_sn-valid_** - a statement about the validity of the _scientificnameplus_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _scientificnameplus_ is empty or consists of only a _scientificNameAuthorship_.
 
