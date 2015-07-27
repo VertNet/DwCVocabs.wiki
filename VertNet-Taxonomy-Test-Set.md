@@ -61,6 +61,8 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_con-auth_** - there is a _scientificNameAuthorship_ string in the _constructedscientificname_. Note: this might occur even if the _scientificNameAuthorship_ field is empty, if one of the other fields constituting the _constructedscientificname_ contains an author string. If TRUE, this does not necessarily constitute an error. This is only an error if the name appears in a field other than scientificNameAuthorship.
 
+**_con-autherror_** - there is a _scientificNameAuthorship_ string in the _constructedscientificname_, but not from the scientificNameAuthorship input field. If TRUE, this constitutes a conceptual error.
+
 **_con-authcap_** - there is incorrect capitalization in the _scientificNameAuthorship_ string in the _constructedscientificname_. If TRUE, this constitutes a format error.
 
 **_con-hyb_** - there is a hybrid formula in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
