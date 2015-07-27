@@ -55,6 +55,8 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_con-sg_** - there is a subgenus in the _constructedscientificname_. If TRUE, this does not necessarily constitute an error. It is an error only if the subgenus is given somewhere other than the subgenus field (usually occurs in genus as an error).
 
+**_con-sgerror_** - there is a subgenus in the _constructedscientificname_, but not from the subgenus field. If TRUE, this constitutes a conceptual error. 
+
 **_con-rnk_** - there is name from an incorrect taxon rank in the _constructedscientificname_. Because the _constructedscientificname_ is composed of the _genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, and _scientificNameAuthorship_, is not appropriate to have names for other ranks (such as family) in the _constructedscientificname_, even if it is appropriate to have names of other ranks in the _scientificName_ according to the Darwin Core definition [ref] of that term. If con-rnk is TRUE, this constitutes a conceptual error.
 
 **_con-auth_** - there is a _scientificNameAuthorship_ string in the _constructedscientificname_. Note: this might occur even if the _scientificNameAuthorship_ field is empty, if one of the other fields constituting the _constructedscientificname_ contains an author string. If TRUE, this does not necessarily constitute an error. This is only an error if the name appears in a field other than scientificNameAuthorship.
