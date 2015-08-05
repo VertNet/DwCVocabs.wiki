@@ -41,7 +41,7 @@ The data set also includes fields that were meant to be the testable outputs of 
 **_checked_** - the way in which the record was vetted (see Methods, below).
 
 ### Assessment fields
-Finally, the data set includes fields that show detectable characteristics of the taxon data in the record. All fields for which the name begins with 'con-' refer to characteristics of the _constructedscientificname_. All fields for which the name begins with 'sn-' refer to characteristics of the _scientificnameplus_. Many of these are assessments for errors in one of several categories - spelling errors, format errors, and conceptual errors (contents demonstrate a fault in the use the definitions of the Darwin Core terms they populate).
+Finally, the data set includes fields that show detectable characteristics of the taxon data in the record. All fields for which the name begins with 'con-' refer to characteristics of the _constructedscientificname_. All fields for which the name begins with 'sn-' refer to characteristics of the _scientificnameplus_. Many of these are assessments for errors in one of several categories - spelling errors, errors based on the applicable nomenclatural code ("format errors" in the descriptions below), and Darwin Core usage errors ("conceptual errors" in the descriptions below).
 
 **_con-ms_** - there is some misspelling in the _constructedscientificname_. If TRUE, this constitutes a spelling error.
  
