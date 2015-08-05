@@ -41,7 +41,7 @@ The data set also includes fields that were meant to be the testable outputs of 
 **_checked_** - the way in which the record was vetted (see Methods, below).
 
 ### Assessment fields
-Finally, the data set includes fields that show detectable characteristics of the taxon data in the record. All fields for which the name begins with 'con-' refer to characteristics of the _constructedscientificname_. All fields for which the name begins with 'sn-' refer to characteristics of the _scientificnameplus_. Many of these are assessments for errors in one of several categories - spelling errors, format errors, and conceptual errors (contents do not abide by the definitions of the Darwin Core terms they populate).
+Finally, the data set includes fields that show detectable characteristics of the taxon data in the record. All fields for which the name begins with 'con-' refer to characteristics of the _constructedscientificname_. All fields for which the name begins with 'sn-' refer to characteristics of the _scientificnameplus_. Many of these are assessments for errors in one of several categories - spelling errors, format errors, and conceptual errors (contents demonstrate a fault in the use the definitions of the Darwin Core terms they populate).
 
 **_con-ms_** - there is some misspelling in the _constructedscientificname_. If TRUE, this constitutes a spelling error.
  
@@ -75,7 +75,7 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_con-ex_** - there is something extra in the _constructedscientificname_ (distinct from the other errors captured in other con- fields). If TRUE, this constitutes a conceptual error.
 
-**_con-enc_** - there is an character encoding issue in the _constructedscientificname_. If TRUE, this constitutes a format error. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
+**_con-enc_** - there is an character encoding issue in the _constructedscientificname_. If TRUE, this ultimately constitutes a spelling error, though the source may be from a sordid history of transformations of the data. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
 
 **_con-valid_** - a statement about the validity of the _constructedscientificname_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _constructedscientificname_ is empty or consists of only a _scientificNameAuthorship_.
 
@@ -107,7 +107,7 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_sn-ex_** - there is something extra in the _scientificnameplus_(distinct from the other errors captured in other sn- fields). If TRUE, this constitutes a conceptual error.
 
-**_sn-enc_** - there is an character encoding issue in the _scientificnameplus_.  If TRUE, this constitutes a format error. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
+**_sn-enc_** - there is an character encoding issue in the _scientificnameplus_.  If TRUE, this ultimately constitutes a spelling error, though it may be the result of post-digitization data transfers with incorrect encodings. Note: this can happen when the data have passed through an incorrect coding at some point in their history, for example, when UTF8-encoded data have been opened in Excel and then saved again, without importing the original as UTF8.
 
 **_sn-valid_** - a statement about the validity of the _scientificnameplus_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _scientificnameplus_ is empty or consists of only a _scientificNameAuthorship_.
 
