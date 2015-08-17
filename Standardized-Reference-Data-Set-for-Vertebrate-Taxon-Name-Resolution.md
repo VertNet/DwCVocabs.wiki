@@ -1,12 +1,12 @@
-This data set, stored at [https://github.com/tucotuco/DwCVocabs/blob/master/vocabs/tests/VertNetTaxonomyTestSet.csv](https://github.com/tucotuco/DwCVocabs/blob/master/vocabs/tests/VertNetTaxonomyTestSet.csv), consists of a random set of 1000 records of distinct taxon combinations from the 18 April 2015 snapshot [ref] of the data aggregated in VertNet [ref] resolved to determine valid taxon name wherever possible using a well-defined workflow.
+This data set, stored at [https://github.com/tucotuco/DwCVocabs/blob/master/vocabs/tests/VertNetTaxonomyTestSet.csv](https://github.com/tucotuco/DwCVocabs/blob/master/vocabs/tests/VertNetTaxonomyTestSet.csv), consists of a random set of 1000 records of distinct taxon combinations from the 18 April 2015 snapshots [Bloom D. 2015a, 2015b, 2015c, 2105d, 2015e] of the data aggregated in VertNet [http://vertnet.org] resolved to determine valid taxon name wherever possible using a well-defined workflow.
 
 ## Purpose
-These data are meant to serve as a test set against which to compare results of taxon name resolution workflows for verbatim vertebrate names expressed in Darwin Core fields [ref].
+These data are meant to serve as a test set against which to compare results of taxon name resolution workflows for verbatim vertebrate names expressed in Darwin Core (Wieczorek et al. 2009, 2012) fields as found in the Darwin Core Quick Reference Guide [http://rs.tdwg.org/dwc/terms/index.htm].
 
 ## Contents
 
 ### Input fields
-The data set includes an **_id_** field (an integer between 1 and 1000 inclusive) to identify distinct source records. The data sets consists of the following Darwin Core Taxon fields [ref] that were used as input:
+The data set includes an **_id_** field (an integer between 1 and 1000 inclusive) to identify distinct source records. The data sets consists of the following Darwin Core Taxon fields [http://rs.tdwg.org/dwc/terms/#taxonindex] that were used as input:
 
 **_genus_**, **_subgenus_**, **_specificEpithet_**, **_infraspecificEpithet_**, **_scientificNameAuthorship_**, **_scientificName_**
 
@@ -45,9 +45,9 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_con-ms_** - there is some misspelling in the _constructedscientificname_. If TRUE, this constitutes a spelling error.
  
-**_con-sp_** - there is a species _identificationQualifier_ [ref] in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
+**_con-sp_** - there is a species _identificationQualifier_ [http://rs.tdwg.org/dwc/terms/#identificationQualifier] in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
 
-**_con-inf_** - there is an infraspecific _identificationQualifier_ [ref] in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
+**_con-inf_** - there is an infraspecific _identificationQualifier_ [http://rs.tdwg.org/dwc/terms/#identificationQualifier] in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
 
 **_con-ws_** - there is extra whitespace (space, tab, non-printing character) in the _constructedscientificname_. If TRUE, this constitutes a format error.
  
@@ -57,7 +57,7 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_con-sgerror_** - there is a subgenus in the _constructedscientificname_, but not from the subgenus field. If TRUE, this constitutes a conceptual error. 
 
-**_con-rnk_** - there is name from an incorrect taxon rank in the _constructedscientificname_. Because the _constructedscientificname_ is composed of the _genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, and _scientificNameAuthorship_, is not appropriate to have names for other ranks (such as family) in the _constructedscientificname_, even if it is appropriate to have names of other ranks in the _scientificName_ according to the Darwin Core definition [ref] of that term. If con-rnk is TRUE, this constitutes a conceptual error.
+**_con-rnk_** - there is name from an incorrect taxon rank in the _constructedscientificname_. Because the _constructedscientificname_ is composed of the _genus_, _subgenus_, _specificEpithet_, _infraspecificEpithet_, and _scientificNameAuthorship_, is not appropriate to have names for other ranks (such as family) in the _constructedscientificname_, even if it is appropriate to have names of other ranks in the _scientificName_ according to the Darwin Core definition [http://rs.tdwg.org/dwc/terms/#scientificName] of that term. If con-rnk is TRUE, this constitutes a conceptual error.
 
 **_con-auth_** - there is a _scientificNameAuthorship_ string in the _constructedscientificname_. Note: this might occur even if the _scientificNameAuthorship_ field is empty, if one of the other fields constituting the _constructedscientificname_ contains an author string. If TRUE, this does not necessarily constitute an error. This is only an error if the name appears in a field other than scientificNameAuthorship.
 
@@ -67,9 +67,9 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_con-hyb_** - there is a hybrid formula in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
 
-**_con-cf_** - there is a 'cf' _identificationQualifier_ [ref] in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
+**_con-cf_** - there is a 'cf' _identificationQualifier_ [http://rs.tdwg.org/dwc/terms/#identificationQualifier] in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
 
-**_con-qu_** - there is a question mark _identificationQualifier_ [ref] in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
+**_con-qu_** - there is a question mark _identificationQualifier_ [http://rs.tdwg.org/dwc/terms/#identificationQualifier] in the _constructedscientificname_. If TRUE, this constitutes a conceptual error.
 
 **_con-ab_** - there is an inappropriate abbreviation of a taxon name in the _constructedscientificname_. If TRUE, this constitutes a format error. Note: Abbreviations in _scientificNameAuthorship_ may be appropriate.
 
@@ -81,9 +81,9 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_sn-ms_** - there is some misspelling in the _scientificnameplus_. If TRUE, this constitutes a spelling error.
  
-**_sn-sp_** - there is a species _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
+**_sn-sp_** - there is a species _identificationQualifier_ [http://rs.tdwg.org/dwc/terms/#identificationQualifier] in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
 
-**_sn-inf_** - there is an infraspecific _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
+**_sn-inf_** - there is an infraspecific _identificationQualifier_ [http://rs.tdwg.org/dwc/terms/#identificationQualifier] in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
 
 **_sn-inf-missing_** - the _infraspecificEpithet_ field is not empty and the record has a _scientificName_ that does not include an infraspecific epithet. If TRUE, this constitutes a conceptual error.
 
@@ -99,9 +99,9 @@ Finally, the data set includes fields that show detectable characteristics of th
 
 **_sn-hyb_** - there is a hybrid formula in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
 
-**_sn-cf_** - there is a 'cf' _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
+**_sn-cf_** - there is a 'cf' _identificationQualifier_ [http://rs.tdwg.org/dwc/terms/#identificationQualifier] in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
 
-**_sn-qu_** - there is a question mark _identificationQualifier_ [ref] in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
+**_sn-qu_** - there is a question mark _identificationQualifier_ [http://rs.tdwg.org/dwc/terms/#identificationQualifier] in the _scientificnameplus_. If TRUE, this constitutes a conceptual error.
 
 **_sn-ab_** - there is an inappropriate abbreviation of a taxon name in the _scientificnameplus_.  If TRUE, this constitutes a format error. Note: Abbreviations in _scientificNameAuthorship_ may be appropriate.
 
@@ -112,12 +112,12 @@ Finally, the data set includes fields that show detectable characteristics of th
 **_sn-valid_** - a statement about the validity of the _scientificnameplus_. One of “valid”, “invalid” or “not applicable”, where "not applicable" applies if _scientificnameplus_ is empty or consists of only a _scientificNameAuthorship_.
 
 ## Methods
-VertNet is comprised of data aggregated from self-published sources as well as sources published with the help of and hosted by VertNet. Most vertebrate data hosted on the VertNet IPT [ref] have first passed through customized "migrators" based on the VertNet toolkit [ref], while self-hosted sources have not. The migrators provide standardized scientific names and classifications in the Darwin Core taxon fields and preserve the verbatim classification from the source in the Darwin Core higherClassification field. Thus, any study of the raw, unadulterated, verbatim taxonomic content of data sets participating in VertNet must use the pre-migration data for those data sets that are hosted by VertNet, while the rest of the data in VertNet can be used as is.
+VertNet is comprised of data aggregated from self-published sources as well as sources published with the help of and hosted by VertNet. Most vertebrate data hosted on the VertNet IPT [ipt.vertnet.org:8080/ipt] have first passed through customized "migrators" based on the VertNet Darwin Core Migrator Toolkit [Wieczorek 2015], while self-hosted sources have not. The migrators provide standardized scientific names and classifications in the Darwin Core taxon fields and preserve the verbatim classification from the source in the Darwin Core higherClassification field. Thus, any study of the raw, unadulterated, verbatim taxonomic content of data sets participating in VertNet must use the pre-migration data for those data sets that are hosted by VertNet, while the rest of the data in VertNet can be used as is.
 
 The input for this data set was derived from published occurrence records integrated in the VertNet network as of 18 April 2015 as well as from pre-publication sources as explained above. The methods for these two types of sources are explained below. 
 
 ### Assemble non-migrated data sets
-The 18 April 2015 snapshot of 17,412,547 VertNet records [ref] was uploaded into a Google BigQuery table (vertnet_latest) for easy filtering and extraction of subsets. Then a summary table of taxa by data set was extracted BigQuery using the following query:
+The 18 April 2015 VertNet snapshots [Bloom 2015a, 2015b, 2015c, 2015d, 2015e] with a total of 17,412,547 occurrence records were uploaded into a Google BigQuery table (vertnet_latest) for easy filtering and extraction of subsets. Then a summary table of taxa by data set was extracted BigQuery using the following query:
 
 ```
 SELECT icode, collectioncode, gbifdatasetid, scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship, migrator, count(*) as reps FROM [dumps.vertnet_latest] group by icode, collectioncode, gbifdatasetid, scientificname, genus, subgenus, specificepithet, infraspecificepithet, scientificnameauthorship, migrator
@@ -197,18 +197,20 @@ We would like for this test data set to be useful in providing benchmarks for er
 
 ## References
 
-Darwin Core. http://rs.tdwg.org/dwc/
+David Bloom. 2015a. VertNet Portal - Class Amphibia Records. KNB Data Repository. doi:10.5063/F1VX0DF9
 
-Darwin Core Taxon fields. http://rs.tdwg.org/dwc/terms/#taxonindex
+David Bloom. 2015b. VertNet Portal - Class Aves Records. KNB Data Repository. doi:10.5063/F1MG7MDB
 
-identificationQualifier. http://rs.tdwg.org/dwc/terms/#identificationQualifier
+David Bloom. 2015c. VertNet Portal - Class Fishes Records. KNB Data Repository. doi:10.5063/F1R49NQB
 
-scientificName. http://rs.tdwg.org/dwc/terms/#scientificName
+David Bloom. 2015d. VertNet Portal - Class Mammalia Records. KNB Data Repository. doi:10.5063/F1GQ6VPM
 
-VertNet. http://vertnet.org
+David Bloom. 2015e. VertNet Portal - Class Reptilia Records. KNB Data Repository. doi:10.5063/F10P0WX6
 
-VertNet IPT. http://ipt.vertnet.org
+Wieczorek J, Bloom D, Guralnick R, Blum S, Döring M, Giovanni R, et al. Darwin Core: An Evolving Community-Developed Biodiversity Data Standard. PLoS ONE 2012; 7(1): e29715.
+doi:10.1371/journal.pone.0029715
+ 
+Wieczorek J, Döring M, De Giovanni R, Robertson T, Vieglais D. 2009. Darwin Core. Available: http://www.tdwg.org/standards/450/. Accessed 2015 July 1.
 
-VertNet snapshot 2015-04-18. KNB citation
+Wieczorek J. VertNet Darwin Core Data Migrator Toolkit. GitHub repository. [Internet]. 2015. Available from: https://github.com/vertnet/toolkit 
 
-VertNet toolkit. https://github.com/VertNet/toolkit
