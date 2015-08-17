@@ -197,20 +197,19 @@ We would like for this test data set to be useful in providing benchmarks for er
 
 ## References
 
-David Bloom. 2015a. VertNet Portal - Class Amphibia Records. KNB Data Repository. doi:10.5063/F1VX0DF9
+David Bloom. 2015a. VertNet Portal - Class Amphibia Records. KNB Data Repository. [doi:10.5063/F1VX0DF9]
 
-David Bloom. 2015b. VertNet Portal - Class Aves Records. KNB Data Repository. doi:10.5063/F1MG7MDB
+David Bloom. 2015b. VertNet Portal - Class Aves Records. KNB Data Repository. [doi:10.5063/F1MG7MDB]
 
-David Bloom. 2015c. VertNet Portal - Class Fishes Records. KNB Data Repository. doi:10.5063/F1R49NQB
+David Bloom. 2015c. VertNet Portal - Class Fishes Records. KNB Data Repository. [doi:10.5063/F1R49NQB]
 
-David Bloom. 2015d. VertNet Portal - Class Mammalia Records. KNB Data Repository. doi:10.5063/F1GQ6VPM
+David Bloom. 2015d. VertNet Portal - Class Mammalia Records. KNB Data Repository. [doi:10.5063/F1GQ6VPM]
 
-David Bloom. 2015e. VertNet Portal - Class Reptilia Records. KNB Data Repository. doi:10.5063/F10P0WX6
+David Bloom. 2015e. VertNet Portal - Class Reptilia Records. KNB Data Repository. [doi:10.5063/F10P0WX6]
+
+Wieczorek J, Döring M, De Giovanni R, Robertson T, Vieglais D. Darwin Core. [Internet]. 2009. Available from: [http://www.tdwg.org/standards/450/]
 
 Wieczorek J, Bloom D, Guralnick R, Blum S, Döring M, Giovanni R, et al. Darwin Core: An Evolving Community-Developed Biodiversity Data Standard. PLoS ONE 2012; 7(1): e29715.
-doi:10.1371/journal.pone.0029715
+[doi:10.1371/journal.pone.0029715]
  
-Wieczorek J, Döring M, De Giovanni R, Robertson T, Vieglais D. 2009. Darwin Core. Available: http://www.tdwg.org/standards/450/. Accessed 2015 July 1.
-
-Wieczorek J. VertNet Darwin Core Data Migrator Toolkit. GitHub repository. [Internet]. 2015. Available from: https://github.com/vertnet/toolkit 
-
+Wieczorek J. VertNet Darwin Core Data Migrator Toolkit. GitHub repository. [Internet]. 2015. Available from: [https://github.com/vertnet/toolkit]
