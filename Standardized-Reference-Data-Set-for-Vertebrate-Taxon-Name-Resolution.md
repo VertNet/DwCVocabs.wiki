@@ -254,7 +254,7 @@ The data set includes the following fields in a utf8-encoded, tab-separated valu
 
 **_vcounty_** - the pre-cleaned value of the county field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the county field.
 
-**_vmuniciplaty_** - the pre-cleaned value of the municipality field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the municipality field.
+**_vmunicipality_** - the pre-cleaned value of the municipality field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the municipality field.
 
 **_vwaterbody_** - the pre-cleaned value of the waterBody field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the waterBody field.
 
