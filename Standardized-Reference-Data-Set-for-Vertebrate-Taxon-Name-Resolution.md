@@ -200,9 +200,93 @@ We would like for this test data set to be useful in providing benchmarks for er
 # VertNetTaxonomyMatchingOccurrences.csv
 ## Contents
 ### Fields
-The data set includes a **_namecomboid_** field (a signed long integer) corresponding to the **_id_** field in the VertNetTaxonomyTestSet.csv file and serves as the link between the names and the occurrences that use those names. The data set includes the following additional fields]:
+The data set includes the following fields: 
 
-newnamekey	clade	migrated	datasetid	icode	collectionCode	catalognumber	basisofrecord	vbasisofrecord	year	vyear	eventdate	verbatimeventdate	continent	country	countrycode	waterbody	island	islandgroup	geogkey	vcontinent	vcountry	vcountrycode	vstateprovince	vcounty	vmunicipality	vwaterbody	visland	vislandgroup	hascoordinates	isgeoreferenced	validccords	validgeorefs	verbatimlatitude	verbatimlongitude	verbatimcoordinates	decimallatitude	decimallongitude	coordinateuncertaintyinmeters	declat	declng	unc
+**_namecomboid_** - a signed long integer corresponding to the **_id_** field in the VertNetTaxonomyTestSet.csv file. This field serves as the link between the names and the occurrences that use those names.
+
+**_newnamekey_** - this is the name combination key made by concatenating the input fields of the file VertNetTaxonomyTestSet.csv with  ‘ | ‘ as field separator. This was necessary to be able to connect name combinations to their associated Occurrences.
+
+**_clade_** - this is a best-effort, post-hoc assignment of the class to the name string combination. Whether the values are classes or not depends on the classification authority. Here we follow Catalog of Life for all except Placodermi and Conodonta, which come from Paleobiology Database.
+
+**_migrated_** - shows if the data as published (as opposed to the original used in this study) were among those that were “migrated” using the VertNet Toolkit (https://github.com/vertnet/toolkit).
+
+**_datasetid_** - the global unique identifier for the source data set in the GbIF registry, or a proxy if the data set was not yet registered in GBIF. Note that a data set may have data from more than one collection (e.g., LACM and BPBM have combined collections of vertebrates in one data set).
+
+**_icode_** - the acronym for the source institution of the data set. Note that some institutions have more than one acronym (e.g., MSU/MSUM, UWBM/UWFC).
+
+**_collectionCode_** - the name given by the institution for the collection in which the occurrence belongs. Note that a data set may have data from more than one collection (e.g., LACM, BPBM).
+
+**_catalognumber_** - the catalogNumber given by the institution for the Occurrence record.
+
+**_basisofrecord_** - the standardized basisOfRecord for the Occurrence.
+
+**_vbasisofrecord_** - the verbatim original basisOfRecord for the Occurrence.
+
+**_year_** - the cleaned value of year of the Occurrence. The year presented here was determined from the the original data for year, eventDate, and verbatimEventDate, and is only filled in if the data indicated a single year rather than a data range that covered more than one year.
+
+**_vyear_** - the verbatim original value of the year field in the Occurrence record.
+
+**_eventdate_** - the verbatim original value of the eventDate field in the Occurrence record.
+
+**_verbatimeventdate_** - the verbatim original value of the verbatimEventDate field in the Occurrence record.
+
+**_continent_** - the cleaned value of continent of the Occurrence. The continent presented here was determined from the the original data for all of geography fields using the same methods and authority used in the VertNet migrators (https://github.com/vertnet/toolkit).
+
+**_country_** - the cleaned value of country of the Occurrence. The country presented here was determined from the the original data for all of geography fields using the same methods and authority used in the VertNet migrators (https://github.com/vertnet/toolkit).
+
+**_countrycode_** - the cleaned value of countrycode of the Occurrence. The countryCode presented here was determined from the the original data for all of geography fields using the same methods and authority used in the VertNet migrators (https://github.com/vertnet/toolkit).
+
+**_waterbody_** - the cleaned value of waterbody of the Occurrence. This field was not thoroughly vetted to determine the validity of the name of the water body. It was only provided if the original data had a value in the waterbody field. Thus there may be other records that are in a waterbody if that information was held somewhere else in the higher geography fields or in the locality field. In other words, use with caution.
+
+**_island_** - the cleaned value of island of the Occurrence. This field was generally only provided if the original data had a value in the island field. Thus there may be other records that are on an island if that information was held somewhere else in the higher geography fields or in the locality field. In other words, use with caution.
+
+**_islandgroup_** - the cleaned value of islandGroup of the Occurrence. This field was generally only provided if the original data had a value in the islandGroup field. Thus there may be other records that are in an islandGroup if that information was held somewhere else in the higher geography fields or in the locality field. In other words, use with caution.
+
+**_geogkey_** - this is the geography combination key made from the ‘;‘-separated concatenation of original higher geography fields. This was necessary to be able to connect geography combinations to their associated records in the VertNet geographic authority used in the migrators (https://github.com/vertnet/toolkit).
+
+**_vcontinent_** - the pre-cleaned value of the continent field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the continent field.
+
+**_vcountry_** - the pre-cleaned value of the country field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the countryCode field.
+
+**_vcountrycode_** - the pre-cleaned value of the country field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the countryCode field.
+
+**_vstateprovince_** - the pre-cleaned value of the stateProvince field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the stateProvince field.
+
+**_vcounty_** - the pre-cleaned value of the county field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the county field.
+
+**_vmuniciplaty_** - the pre-cleaned value of the municipality field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the municipality field.
+
+**_vwaterbody_** - the pre-cleaned value of the waterBody field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the waterBody field.
+
+**_visland_** - the pre-cleaned value of the island field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the island field.
+
+**_vislandgroup_** - the pre-cleaned value of the islandgroup field in the Occurrence record. For migrated data sets, this is already the post-migration cleaned up value. For self-hosted data sets, this is the verbatim original value of the islandgroupq field.
+
+**_hascoordinates_** - “Yes” or “No” indicating that the Occurrence has data somewhere in the coordinate fields that are meant to be a real set of coordinates. Could include UTM coordinates as well of geographic coordinates in various formats in various field. 
+
+**_isgeoreferenced_** - “Yes” or “No” indicating that the Occurrence has coordinates based on the definition above and has a value that is meant to be a real set measure of the uncertainty in meters. 
+
+**_validcoordinates_** - “Yes” or “No” indicating that the Occurrence has coordinates based on the definition above and those coordinates fall within the valid numerical ranges. “Yes” here does not necessarily indicate that the coordinates are consistent with the geography.
+
+**_validgeorefs_** - “Yes” or “No” indicating that the Occurrence has valid coordinates based on the definition above and has a coordinateUncertaintyInMeters that falls within the valid numerical range (i.e., >=1).
+
+**_verbatimlatitude_** - the verbatim original value of the verbatimLatitude field in the Occurrence record.
+
+**_verbatimlongitude_** - the verbatim original value of the verbatimLongitude field in the Occurrence record.
+
+**_verbatimcoordinates_** - the verbatim original value of the verbatimCoordinates field in the Occurrence record.
+
+**_decimallatitude_** - the verbatim original value of the decimalLatitude field in the Occurrence record as a string.
+
+**_decimallongitude_** - the verbatim original value of the decimalLongitude field in the Occurrence record as a string.
+
+**_coordinateuncertaintyinmeters_** - the verbatim original value of the coordinateUncetaintyInMeters field in the Occurrence record as a string.
+
+**_declat_** - the decimallatitude field converted to a double precision floating point number. 
+
+**_declng_** - the decimallongitude field converted to a double precision floating point number. 
+
+**_unc_** - the coordinateuncertaintyinmeters field converted to a double precision floating point number. 
 
 ## References
 
