@@ -4,8 +4,9 @@ This data set has two files. The first, stored at [https://github.com/tucotuco/D
 These data are meant to serve as a test set against which to compare results of taxon name resolution workflows for verbatim vertebrate names expressed in Darwin Core (Wieczorek et al. 2009, 2012) fields as found in the Darwin Core Quick Reference Guide [http://rs.tdwg.org/dwc/terms/index.htm]. The Matching Occurrences data set is meant for those who wish to investigate in further detail the data used in the research.
 
 
-# VertNetTaxonomyTestSet.csv
-## Contents
+## VertNetTaxonomyTestSet.csv
+
+The data set includes the fields described below in a utf8-encoded, comma-separated value file with " as the quoting character: 
 
 ### Input fields
 The data set includes a **_id_** field (a signed long integer) to identify distinct name combination records. The data set also includes the following Darwin Core Taxon fields [http://rs.tdwg.org/dwc/terms/#taxonindex] that were used as input:
@@ -197,10 +198,9 @@ In all shared data sets, care was taken throughout the process to preserve the o
 ## Contribute
 We would like for this test data set to be useful in providing benchmarks for error detection and name resolution services. To do so, it is important that a) it be kept up-to-date with the latest taxonomic revisions, and b) that new versions are identified, dated, and cited with this information intact. If you suspect that there is an error in the data set, or that an update is warranted for any records, there are two ways to share that information. One way is to open a new issue (https://github.com/tucotuco/DwCVocabs/issues), in which please describe as completely as possible the change that you think should be made, with citations if appropriate. The other way, especially if the changes are extensive, is to Fork the repository, make changes in your fork, commit the changes, and send a pull request. We will review pull requests and merge them if acceptable, making a new version with each merge.
 
-# VertNetTaxonomyMatchingOccurrences.csv
-## Contents
+## VertNetTaxonomyMatchingOccurrences.csv
 ### Fields
-The data set includes the following fields: 
+The data set includes the following fields in a utf8-encoded, tab-separated value file with no quoting character: 
 
 **_namecomboid_** - a signed long integer corresponding to the **_id_** field in the VertNetTaxonomyTestSet.csv file. This field serves as the link between the names and the occurrences that use those names.
 
