@@ -16,6 +16,9 @@ https://en.wikipedia.org/wiki/Municipalities_of_[Estado]
 ### Example: 
 https://en.wikipedia.org/wiki/Municipalities_of_Oaxaca
 
+## New Zealand
+https://en.wikipedia.org/wiki/Regions_of_New_Zealand
+
 ## United States
 https://en.wikipedia.org/wiki/List_of_islands_of_Alaska
 
