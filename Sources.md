@@ -19,6 +19,9 @@ https://en.wikipedia.org/wiki/Municipalities_of_Oaxaca
 ## New Zealand
 https://en.wikipedia.org/wiki/Regions_of_New_Zealand
 
+## Uganda
+https://books.google.com.ar/books/about/Uganda_Districts_Information_Handbook.html?id=vQkOAQAAMAAJ&redir_esc=y
+
 ## United States
 https://en.wikipedia.org/wiki/List_of_islands_of_Alaska
 
