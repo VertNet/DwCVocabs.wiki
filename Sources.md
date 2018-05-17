@@ -3,6 +3,10 @@ In general:
 http://google.com
 https://maps.google.com
 https://www.wikipedia.org/
+https://gadm.org/
+
+## Islands:
+https://en.wikipedia.org/wiki/List_of_islands_by_name_(B)
 
 ## Canada
 https://en.wikipedia.org/wiki/List_of_land_districts_of_British_Columbia
