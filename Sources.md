@@ -26,6 +26,12 @@ https://en.wikipedia.org/wiki/Regions_of_New_Zealand
 ## Uganda
 https://books.google.com.ar/books/about/Uganda_Districts_Information_Handbook.html?id=vQkOAQAAMAAJ&redir_esc=y
 
+United Kingdom
+https://en.wikipedia.org/wiki/Subdivisions_of_England#Lists_of_subdivisions
+https://en.wikipedia.org/wiki/Subdivisions_of_Scotland#Council_areas
+https://en.wikipedia.org/wiki/Local_government_in_Wales#Principal_areas_of_Wales
+https://en.wikipedia.org/wiki/List_of_lochs_of_Scotland
+https://en.wikipedia.org/wiki/Vice-county
 ## United States
 https://en.wikipedia.org/wiki/List_of_islands_of_Alaska
 
