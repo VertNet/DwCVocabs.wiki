@@ -4,29 +4,23 @@ http://google.com
 https://maps.google.com
 https://www.wikipedia.org/
 https://gadm.org/
-
 ## Islands:
 https://en.wikipedia.org/wiki/List_of_islands_by_name_(B)
-
 ## Canada
 https://en.wikipedia.org/wiki/List_of_land_districts_of_British_Columbia
 https://en.wikipedia.org/wiki/List_of_municipalities_in_Quebec
-
 ## Democratic Republic of the Congo
 https://en.wikipedia.org/wiki/Provinces_of_the_Democratic_Republic_of_the_Congo
-
 ## Mexico
 https://en.wikipedia.org/wiki/Municipalities_of_[Estado]
 ### Example: 
 https://en.wikipedia.org/wiki/Municipalities_of_Oaxaca
-
 ## New Zealand
 https://en.wikipedia.org/wiki/Regions_of_New_Zealand
-
 ## Uganda
 https://books.google.com.ar/books/about/Uganda_Districts_Information_Handbook.html?id=vQkOAQAAMAAJ&redir_esc=y
-
-United Kingdom
+## United Kingdom
+https://en.wikipedia.org/wiki/Regions_of_England
 https://en.wikipedia.org/wiki/Subdivisions_of_England#Lists_of_subdivisions
 https://en.wikipedia.org/wiki/Subdivisions_of_Scotland#Council_areas
 https://en.wikipedia.org/wiki/Local_government_in_Wales#Principal_areas_of_Wales
