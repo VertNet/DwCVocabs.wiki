@@ -1,9 +1,10 @@
 # Geography
 In general:
-http://google.com
-https://maps.google.com
-https://www.wikipedia.org/
-https://gadm.org/
+http://google.com<br>
+https://maps.google.com<br>
+https://www.wikipedia.org/<br>
+https://gadm.org/<br>
+https://en.wikipedia.org/wiki/Category:Lists_of_country_subdivisions_by_country<br>
 ## Islands:
 https://en.wikipedia.org/wiki/List_of_islands_by_name_(B)
 ## Canada
