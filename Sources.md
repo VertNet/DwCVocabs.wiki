@@ -12,6 +12,8 @@ https://en.wikipedia.org/wiki/List_of_land_districts_of_British_Columbia
 https://en.wikipedia.org/wiki/List_of_municipalities_in_Quebec
 ## Democratic Republic of the Congo
 https://en.wikipedia.org/wiki/Provinces_of_the_Democratic_Republic_of_the_Congo
+## Fiji
+https://en.wikipedia.org/wiki/List_of_islands_of_Fiji
 ## Mexico
 https://en.wikipedia.org/wiki/Municipalities_of_[Estado]
 ### Example: 
