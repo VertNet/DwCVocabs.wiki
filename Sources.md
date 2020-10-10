@@ -1,6 +1,6 @@
 # Geography
 In general:
-http://google.com<br>
+https://google.com<br>
 https://maps.google.com<br>
 https://www.wikipedia.org/<br>
 https://gadm.org/<br>
@@ -38,9 +38,9 @@ https://en.wikipedia.org/wiki/List_of_islands_of_Alaska
 
 # Taxonomy
 ### General:
-http://resolver.globalnames.org/
+https://resolver.globalnames.org/
 ### Amphibians:
-http://www.amphibiaweb.org/
+https://www.amphibiaweb.org/
 ### Birds:
 https://avibase.bsc-eoc.org/avibase.jsp?lang=EN
 ### Fish:
